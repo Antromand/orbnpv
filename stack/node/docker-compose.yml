@@ -1,0 +1,42 @@
+services:
+  hiddify:
+    image: ghcr.io/hiddify/hiddify-manager:${HIDDIFY_IMAGE_TAG:-v12.0.0}
+    container_name: ${HIDDIFY_NODE_NAME:-edge}-hiddify
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ${HIDDIFY_DATA_DIR:-./docker-data}:/hiddify-data/
+    env_file:
+      - ./docker.env
+    depends_on:
+      - mariadb
+      - redis
+
+  mariadb:
+    image: mariadb:11
+    container_name: ${HIDDIFY_NODE_NAME:-edge}-mariadb
+    restart: unless-stopped
+    env_file:
+      - ./docker.env
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MYSQL_DATABASE: hiddifypanel
+      MYSQL_USER: hiddifypanel
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${HIDDIFY_DATA_DIR:-./docker-data}/mariadb_data:/var/lib/mysql
+
+  redis:
+    image: redis:7
+    container_name: ${HIDDIFY_NODE_NAME:-edge}-redis
+    restart: unless-stopped
+    env_file:
+      - ./docker.env
+    command: sh -c "redis-server --requirepass \"$$REDIS_PASSWORD\""
+    volumes:
+      - ${HIDDIFY_DATA_DIR:-./docker-data}/redis_data:/data

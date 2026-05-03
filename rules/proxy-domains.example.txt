@@ -1,0 +1,19 @@
+# Domains that should always use the VPN in smart mode.
+# Use domain suffixes only, without scheme or path.
+# Здесь сайты, которые всегда должны идти через VPN.
+
+youtube.com
+googlevideo.com
+ytimg.com
+youtu.be
+x.com
+twitter.com
+twimg.com
+instagram.com
+cdninstagram.com
+facebook.com
+fbcdn.net
+threads.net
+openai.com
+chatgpt.com
+

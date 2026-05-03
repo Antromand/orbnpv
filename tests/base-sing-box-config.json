@@ -1,0 +1,35 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "select",
+      "outbounds": [
+        "proxy-a",
+        "proxy-b",
+        "direct"
+      ]
+    },
+    {
+      "type": "vless",
+      "tag": "proxy-a",
+      "server": "edge-a.example.com",
+      "server_port": 443,
+      "uuid": "00000000-0000-0000-0000-000000000001"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "proxy-b",
+      "server": "edge-a.example.com",
+      "server_port": 443,
+      "password": "replace-me"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ]
+}
+

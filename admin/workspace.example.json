@@ -1,0 +1,15 @@
+{
+  "outputDir": "rendered",
+  "nodes": [
+    {
+      "name": "edge-a",
+      "domain": "edge-a.example.com",
+      "baseConfigPath": "exports/edge-a-base.json"
+    },
+    {
+      "name": "edge-b",
+      "domain": "edge-b.example.com",
+      "baseConfigPath": "exports/edge-b-base.json"
+    }
+  ]
+}

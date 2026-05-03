@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>orbnpv Rules Admin</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">orbnpv</p>
+          <h1>Rules Admin</h1>
+          <p class="hero-text">
+            Отдельная локальная админка для списков сайтов и приложений. Сервер Hiddify остается как панель
+            подписок, а правила smart routing управляются здесь.
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="status-badge" id="connectionStatus">Загрузка...</div>
+          <div class="status-note" id="workspacePath"></div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card card-wide">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">1. Узлы</p>
+              <h2>Какие базовые профили рендерить</h2>
+            </div>
+            <button class="ghost-button" id="addNodeButton" type="button">Добавить узел</button>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Папка готовых профилей</span>
+              <input id="outputDirInput" type="text" placeholder="rendered" />
+            </label>
+          </div>
+          <div class="node-list" id="nodesContainer"></div>
+          <div class="action-row">
+            <button class="primary-button" id="saveWorkspaceButton" type="button">Сохранить узлы</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">2. Правила</p>
+              <h2>Списки сайтов и приложений</h2>
+            </div>
+            <button class="ghost-button" id="saveRulesButton" type="button">Сохранить правила</button>
+          </div>
+          <div class="rules-grid" id="rulesContainer"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">3. Генерация</p>
+              <h2>Собрать клиентские профили</h2>
+            </div>
+          </div>
+          <div class="generate-grid">
+            <div class="picker-block">
+              <p class="picker-title">Узлы</p>
+              <div id="renderNodes"></div>
+            </div>
+            <div class="picker-block">
+              <p class="picker-title">Платформы</p>
+              <div id="renderPlatforms"></div>
+            </div>
+            <div class="picker-block">
+              <p class="picker-title">Режимы</p>
+              <div id="renderModes"></div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="saveAllButton" type="button">Сохранить все</button>
+            <button class="accent-button" id="renderButton" type="button">Сгенерировать выбранное</button>
+          </div>
+          <div class="render-log" id="renderLog"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">4. Результат</p>
+              <h2>Какие JSON уже собраны</h2>
+            </div>
+          </div>
+          <div class="output-list" id="outputsContainer"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="nodeTemplate">
+      <article class="node-card">
+        <div class="node-topline">
+          <strong class="node-label"></strong>
+          <button class="link-button remove-node-button" type="button">Удалить</button>
+        </div>
+        <label class="field">
+          <span>Имя узла</span>
+          <input data-field="name" type="text" placeholder="edge-a" />
+        </label>
+        <label class="field">
+          <span>Домен</span>
+          <input data-field="domain" type="text" placeholder="edge-a.example.com" />
+        </label>
+        <label class="field">
+          <span>Путь к базовому JSON</span>
+          <input data-field="baseConfigPath" type="text" placeholder="exports/edge-a-base.json" />
+        </label>
+      </article>
+    </template>
+
+    <template id="ruleTemplate">
+      <article class="rule-card">
+        <div class="rule-head">
+          <div>
+            <h3 class="rule-title"></h3>
+            <p class="rule-description"></p>
+          </div>
+          <div class="pill-count"></div>
+        </div>
+        <div class="rule-rows"></div>
+        <div class="rule-actions">
+          <button class="ghost-button add-empty-row" type="button">Добавить строку</button>
+          <button class="ghost-button dedupe-button" type="button">Убрать дубли</button>
+        </div>
+        <label class="field bulk-field">
+          <span>Быстро вставить несколько строк</span>
+          <textarea class="bulk-input" rows="4" placeholder="Каждая строка станет отдельным правилом"></textarea>
+        </label>
+        <button class="ghost-button import-bulk-button" type="button">Добавить строки из блока</button>
+      </article>
+    </template>
+
+    <template id="ruleRowTemplate">
+      <div class="rule-row">
+        <input class="rule-row-input" type="text" />
+        <button class="icon-button remove-rule-row" type="button" aria-label="Удалить строку">×</button>
+      </div>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

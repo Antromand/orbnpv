@@ -1,0 +1,9 @@
+{
+  "name": "orbnpv-rules-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rules-admin": "node admin/server.mjs",
+    "smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\tests\\Invoke-SmokeTests.ps1"
+  }
+}

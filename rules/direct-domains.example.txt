@@ -1,0 +1,14 @@
+# Domains that should stay direct even when VPN is enabled.
+# Keep this list narrow so specific proxy rules can still win.
+# Здесь сайты, которые должны идти напрямую (без впн).
+
+localhost
+local
+lan
+home.arpa
+
+# Add your own trusted direct domains below, for example:
+# gosuslugi.ru
+# sberbank.ru
+# tinkoff.ru
+

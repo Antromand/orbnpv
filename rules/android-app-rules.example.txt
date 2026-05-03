@@ -1,0 +1,9 @@
+# Android package names that should use the VPN in smart mode.
+# Здесь Android-приложения, которые должны идти через VPN.
+
+org.mozilla.firefox
+org.telegram.messenger
+com.discord
+com.twitter.android
+com.instagram.android
+

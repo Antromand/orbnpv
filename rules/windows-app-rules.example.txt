@@ -1,0 +1,10 @@
+# Windows processes that should use the VPN in smart mode.
+# Use executable names as seen by sing-box on Windows.
+# Здесь программы Windows, которые должны идти через VPN.
+
+chrome.exe
+firefox.exe
+msedge.exe
+Telegram.exe
+Discord.exe
+
