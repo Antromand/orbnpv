@@ -1,0 +1,6 @@
+deployments/
+rendered/
+tmp/
+*.log
+node_modules/
+admin/workspace.json
